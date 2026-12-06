@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  title: ${{ values.title }}
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags: [documentation]
+spec:
+  type: documentation
+  lifecycle: production
+  owner: ${{ values.owner }}

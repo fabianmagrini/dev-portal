@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: storefront
+  title: Storefront
+  description: Customer-facing web shop - product discovery and the shopping cart.
+  tags: [customer-facing]
+spec:
+  owner: storefront-team
+  domain: commerce
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: checkout
+  title: Checkout
+  description: Turns a cart into a paid order and tells the customer about it.
+  tags: [customer-facing, pci]
+spec:
+  owner: checkout-team
+  domain: commerce
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: identity
+  title: Identity
+  description: Customer accounts, sign-in and tokens.
+spec:
+  owner: identity-team
+  domain: platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: developer-platform
+  title: Developer Platform
+  description: The internal developer platform - golden paths, templates and shared tooling.
+spec:
+  owner: platform-team
+  domain: platform

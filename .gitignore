@@ -23,9 +23,6 @@ node_modules/
 !.yarn/sdks
 !.yarn/versions
 
-# Node version directives
-.nvmrc
-
 # dotenv environment variables file
 .env
 .env.test
@@ -54,3 +51,8 @@ e2e-test-report/
 
 # Cache
 .cache/
+
+# Demo output from the local golden-path templates
+/generated
+# Python venv for local TechDocs (mkdocs)
+/.venv

@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Identity API
+  version: 1.0.0
+  description: Customer accounts and OAuth2 tokens.
+servers:
+  - url: https://api.vandelay.example/customers
+paths:
+  /customers:
+    get:
+      summary: List customers
+      operationId: listCustomers
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        '200':
+          description: A page of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Customer' }
+    post:
+      summary: Create a customer
+      operationId: createCustomer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Customer' }
+      responses:
+        '201':
+          description: Created
+  /customers/{id}:
+    get:
+      summary: Get a customer by id
+      operationId: getCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The customer
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Customer' }
+        '404':
+          description: Not found
+components:
+  schemas:
+    Customer:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        createdAt:
+          type: string

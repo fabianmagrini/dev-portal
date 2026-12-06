@@ -1,0 +1,13 @@
+site_name: Vandelay Developer Portal
+site_description: How the Backstage IDP demo is built, run, tested and customised
+docs_dir: pages
+nav:
+  - Overview: index.md
+  - Demo script: demo-script.md
+  - Architecture: architecture.md
+  - Architecture decisions: decisions.md
+  - Customising: customising.md
+  - Testing: testing.md
+  - Troubleshooting: troubleshooting.md
+plugins:
+  - techdocs-core

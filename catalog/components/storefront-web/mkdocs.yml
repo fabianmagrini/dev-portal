@@ -1,0 +1,8 @@
+site_name: Storefront Web
+site_description: The Vandelay web shop - a React single-page app customers use to browse and buy.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

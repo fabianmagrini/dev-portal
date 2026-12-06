@@ -1,0 +1,96 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: node-service
+  title: Node.js Service
+  description: >-
+    Golden path for a backend REST service - Express + TypeScript with an OpenAPI spec,
+    Dockerfile, CI pipeline and TechDocs, registered in the catalog with ownership.
+  tags: [recommended, nodejs, typescript, rest]
+spec:
+  owner: platform-team
+  type: service
+  parameters:
+    - title: About your service
+      required: [name, description, owner, system]
+      properties:
+        name:
+          title: Name
+          type: string
+          description: Unique, kebab-case name, e.g. wishlist-service
+          ui:field: EntityNamePicker
+          ui:autofocus: true
+        description:
+          title: Description
+          type: string
+          description: One sentence on what it does
+        owner:
+          title: Owner
+          type: string
+          description: The team that will own and run this service
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+              spec.type: team
+        system:
+          title: System
+          type: string
+          description: The system this service is part of
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: System
+    - title: Service options
+      properties:
+        port:
+          title: HTTP port
+          type: number
+          default: 8080
+        lifecycle:
+          title: Lifecycle
+          type: string
+          default: experimental
+          enum: [experimental, production]
+        database:
+          title: Needs a database?
+          type: boolean
+          default: false
+          description: Adds a dependency on a new PostgreSQL resource
+  steps:
+    - id: fetch
+      name: Generate from golden path
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          system: ${{ parameters.system }}
+          port: ${{ parameters.port }}
+          lifecycle: ${{ parameters.lifecycle }}
+          database: ${{ parameters.database }}
+    - id: publish
+      name: Publish repository
+      action: idp:publish:local
+      input:
+        name: ${{ parameters.name }}
+    - id: register
+      name: Register in catalog
+      action: idp:catalog:register-local
+      input:
+        catalogInfoPath: ${{ steps['publish'].output.catalogInfoPath }}
+  output:
+    links:
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
+      - title: Read the docs
+        icon: docs
+        url: /docs/default/component/${{ parameters.name }}
+    text:
+      - title: Where's the code?
+        content: |
+          Your repository was generated locally at `${{ steps['publish'].output.localPath }}`.
+          In a real platform this step would create a repo in GitHub/GitLab and wire up CI.

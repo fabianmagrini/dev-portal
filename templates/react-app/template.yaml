@@ -1,0 +1,78 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: react-app
+  title: React Web App
+  description: >-
+    Golden path for a frontend - Vite + React + TypeScript with CI and TechDocs,
+    wired to the backend APIs it consumes.
+  tags: [react, typescript, frontend]
+spec:
+  owner: platform-team
+  type: website
+  parameters:
+    - title: About your app
+      required: [name, description, owner, system]
+      properties:
+        name:
+          title: Name
+          type: string
+          ui:field: EntityNamePicker
+          ui:autofocus: true
+        description:
+          title: Description
+          type: string
+        owner:
+          title: Owner
+          type: string
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+              spec.type: team
+        system:
+          title: System
+          type: string
+          ui:field: EntityPicker
+          ui:options:
+            catalogFilter:
+              kind: System
+    - title: APIs
+      properties:
+        consumesApis:
+          title: APIs this app calls
+          type: array
+          ui:field: MultiEntityPicker
+          ui:options:
+            catalogFilter:
+              kind: API
+  steps:
+    - id: fetch
+      name: Generate from golden path
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          system: ${{ parameters.system }}
+          consumesApis: ${{ parameters.consumesApis }}
+    - id: publish
+      name: Publish repository
+      action: idp:publish:local
+      input:
+        name: ${{ parameters.name }}
+    - id: register
+      name: Register in catalog
+      action: idp:catalog:register-local
+      input:
+        catalogInfoPath: ${{ steps['publish'].output.catalogInfoPath }}
+  output:
+    links:
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}
+      - title: Read the docs
+        icon: docs
+        url: /docs/default/component/${{ parameters.name }}

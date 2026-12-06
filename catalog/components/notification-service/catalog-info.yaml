@@ -1,0 +1,28 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: notification-service
+  title: Notification Service
+  description: Listens for order events and sends confirmation emails and SMS.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - python
+    - kafka
+    - email
+  links:
+    - url: https://grafana.vandelay.example/d/notification-service
+      title: Dashboard
+      icon: dashboard
+    - url: https://runbooks.vandelay.example/notification-service
+      title: Runbook
+      icon: docs
+spec:
+  type: service
+  lifecycle: experimental
+  owner: checkout-team
+  system: checkout
+  consumesApis:
+    - order-events
+  dependsOn:
+    - resource:event-bus

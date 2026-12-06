@@ -1,13 +1,20 @@
+# The demo portal describes itself: it shows up in its own catalog, with
+# TechDocs built from ./docs (see docs/mkdocs.yml).
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: idp-demo
-  description: An example of a Backstage application.
-  # Example for optional annotations
-  # annotations:
-  #   github.com/project-slug: backstage/backstage
-  #   backstage.io/techdocs-ref: dir:.
+  name: dev-portal
+  title: Vandelay Developer Portal
+  description: This Backstage instance - the Vandelay internal developer platform demo.
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs
+  tags: [backstage, typescript, golden-path]
+  links:
+    - url: http://localhost:3000
+      title: Portal
+      icon: dashboard
 spec:
   type: website
-  owner: john@example.com
   lifecycle: experimental
+  owner: platform-team
+  system: developer-platform

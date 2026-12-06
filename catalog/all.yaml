@@ -1,0 +1,22 @@
+# Root location for the Vandelay Industries demo catalog.
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: vandelay-catalog
+  description: Everything in the Vandelay Industries software catalog
+spec:
+  targets:
+    - ./org/org.yaml
+    - ./systems/domains.yaml
+    - ./systems/systems.yaml
+    - ./systems/resources.yaml
+    - ./components/storefront-web/catalog-info.yaml
+    - ./components/product-catalog-service/catalog-info.yaml
+    - ./components/cart-service/catalog-info.yaml
+    - ./components/checkout-service/catalog-info.yaml
+    - ./components/payments-service/catalog-info.yaml
+    - ./components/notification-service/catalog-info.yaml
+    - ./components/identity-service/catalog-info.yaml
+    - ./components/golden-path-docs/catalog-info.yaml
+    # The portal itself (repo root)
+    - ../catalog-info.yaml

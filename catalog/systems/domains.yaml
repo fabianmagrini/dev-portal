@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: commerce
+  title: Commerce
+  description: Everything a customer touches - browsing, cart, checkout and payments.
+spec:
+  owner: commerce-tribe
+---
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: platform
+  title: Platform
+  description: Shared capabilities that every product team builds on.
+spec:
+  owner: platform-team

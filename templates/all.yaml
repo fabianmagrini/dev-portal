@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: vandelay-golden-paths
+  description: Golden-path software templates
+spec:
+  targets:
+    - ./node-service/template.yaml
+    - ./react-app/template.yaml
+    - ./docs-site/template.yaml

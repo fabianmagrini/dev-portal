@@ -2,36 +2,33 @@ import { createFrontendModule } from '@backstage/frontend-plugin-api';
 import { HomePageWidgetBlueprint } from '@backstage/plugin-home-react/alpha';
 import { MarkdownContent } from '@backstage/core-components';
 
+/**
+ * Landing-page card for the demo. It mirrors the demo script in docs/demo-script.md,
+ * so a presenter (or a curious visitor) can follow the story from the home page.
+ */
 const content = `
-## Welcome to Backstage! 👋
+## Welcome to the Vandelay Developer Portal 👋
 
-Backstage is your developer portal — a single place to manage all your
-software, services, and documentation.
+One place to **find** any service, **understand** how it fits together,
+and **create** new software on a supported golden path.
 
-### Quick Start
+### Find and understand
 
-- **Explore the catalog** — Browse all your organization's software in
-  the [Software Catalog](/catalog)
-- **Create something new** — Use a [Software Template](/create) to
-  scaffold a new project in minutes
-- **Read the docs** — Find technical documentation for any service
-  right from its catalog page
+- **[Software Catalog](/catalog)**: every service, website, API and database,
+  with an owning team. Try the [Checkout system](/catalog/default/system/checkout).
+- **[APIs](/api-docs)**: browse the OpenAPI and AsyncAPI specs, and see who provides and consumes each one.
+- **[Docs](/docs)**: docs-as-code for every component. Start with the
+  [Platform Handbook](/docs/default/component/golden-path-docs).
 
-### Helpful Links
+### Create
 
-- [Backstage Documentation](https://backstage.io/docs)
-- [Customizing Your Homepage](https://backstage.io/docs/getting-started/homepage)
-- [Adding Plugins](https://backstage.io/docs/plugins)
-- [Contributing](https://github.com/backstage/backstage/blob/master/CONTRIBUTING.md)
+- **[Golden paths](/create)**: a Node.js service, React app or docs site,
+  with ownership, CI and docs set up in about 30 seconds.
 
-### How to Edit This Card
+### About this demo
 
-This widget is defined in \`packages/app/src/modules/home/homeModule.tsx\`.
-You can update the markdown content there to welcome your team with
-your own links and getting started tips.
-
-To remove this card entirely, delete the getting started widget and
-remove it from the home module's extensions array in this file.
+Vandelay Industries is fictional, and everything runs locally.
+See [how this portal is built](/docs/default/component/dev-portal).
 `;
 
 const gettingStartedWidget = HomePageWidgetBlueprint.make({
@@ -39,7 +36,7 @@ const gettingStartedWidget = HomePageWidgetBlueprint.make({
   params: {
     name: 'GettingStarted',
     title: 'Getting Started',
-    description: 'Tips and links to help you get started with Backstage',
+    description: 'Where to start in the Vandelay Developer Portal',
     components: async () => ({
       Content: () => <MarkdownContent content={content} />,
     }),

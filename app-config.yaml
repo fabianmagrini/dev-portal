@@ -1,42 +1,36 @@
 app:
-  title: Scaffolded Backstage App
+  title: Vandelay Developer Portal
   baseUrl: http://localhost:3000
 
   # Enable all packages by default, this will discover packages from packages/app/package.json
   packages: all
 
   extensions:
-    # Default landing page configuration.
-    # The catalog is mounted at /catalog by default but is overridden here to
-    # serve as the root page. To switch to the Home page, comment out the
-    # catalog path override and uncomment the path override under page:home below.
-    - page:catalog:
-        config:
-          path: /
+    # The Home page is the landing page for the demo; the catalog lives at /catalog.
 
     # Visit tracking records which pages users navigate to and is disabled by default.
     # Enable it to populate the Most Visited and Recently Visited widgets on the Home page.
     # Visit data is stored via UserSettings storage if available, otherwise browser localStorage.
-    # - api:home/visits: true
-    # - app-root-element:home/visit-listener: true
+    - api:home/visits: true
+    - app-root-element:home/visit-listener: true
     - home-page-widget:home/toolkit:
         config:
           tools:
-            - url: https://backstage.io/docs
-              label: Docs
-              icon: docs
-            - url: https://github.com/backstage/backstage
-              label: GitHub
-              icon: github
-            - url: https://github.com/backstage/backstage/blob/master/CONTRIBUTING.md
-              label: Contributing
-              icon: docs
-            - url: https://backstage.io/plugins
-              label: Plugins Directory
+            - url: /create
+              label: Create something
+              icon: scaffolder
+            - url: /catalog
+              label: Software Catalog
               icon: kind:component
-            - url: https://github.com/backstage/backstage/issues/new/choose
-              label: Submit New Issue
-              icon: github
+            - url: /api-docs
+              label: APIs
+              icon: kind:api
+            - url: /docs/default/component/golden-path-docs
+              label: Platform Handbook
+              icon: docs
+            - url: /catalog-graph?rootEntityRefs%5B%5D=system%3Adefault%2Fcheckout
+              label: Checkout graph
+              icon: kind:system
     - home-page-widget:home/world-clock:
         config:
           clockConfigs:
@@ -50,7 +44,7 @@ app:
               timeZone: Asia/Tokyo
     - page:home:
         config:
-          # path: /
+          path: /
           defaultConfig:
             - component: HomePageSearchBar
               column: 0
@@ -65,11 +59,6 @@ app:
               height: 11
             - component: HomePageStarredEntities
               column: 4
-              row: 2
-              width: 4
-              height: 4
-            - component: HomePageRandomJoke
-              column: 8
               row: 2
               width: 4
               height: 4
@@ -95,7 +84,7 @@ app:
               height: 4
 
 organization:
-  name: My Company
+  name: Vandelay Industries
 
 backend:
   # Used for enabling authentication, secret is shared by all backend plugins
@@ -156,7 +145,7 @@ proxy:
 techdocs:
   builder: 'local' # Alternatives - 'external'
   generator:
-    runIn: 'docker' # Alternatives - 'local'
+    runIn: 'local' # Uses mkdocs from the project .venv (see README); 'docker' also works
   publisher:
     type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
 
@@ -181,38 +170,27 @@ auth:
 scaffolder:
   # see https://backstage.io/docs/features/software-templates/configuration for software template options
 
+# Demo-only: where the idp:publish:local action writes generated "repositories"
+# (relative to packages/backend).
+idpDemo:
+  outputDir: ../../generated
+
 catalog:
   import:
     entityFilename: catalog-info.yaml
     pullRequestBranchName: backstage-integration
   rules:
-    - allow: [Component, System, API, Resource, Location]
+    - allow: [Component, System, API, Resource, Location, Domain, Group, User]
   locations:
-    # Local example data, file locations are relative to the backend process, typically `packages/backend`
+    # Vandelay Industries demo catalog - file locations are relative to packages/backend
     - type: file
-      target: ../../examples/entities.yaml
+      target: ../../catalog/all.yaml
 
-    # Local example template
+    # Golden-path software templates
     - type: file
-      target: ../../examples/template/template.yaml
+      target: ../../templates/all.yaml
       rules:
-        - allow: [Template]
-
-    # Local example organizational data
-    - type: file
-      target: ../../examples/org.yaml
-      rules:
-        - allow: [User, Group]
-
-    ## Uncomment these lines to add more example data
-    # - type: url
-    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/all.yaml
-
-    ## Uncomment these lines to add an example org
-    # - type: url
-    #   target: https://github.com/backstage/backstage/blob/master/packages/catalog-model/examples/acme-corp.yaml
-    #   rules:
-    #     - allow: [User, Group]
+        - allow: [Template, Location]
 
 kubernetes:
   # see https://backstage.io/docs/features/kubernetes/configuration for kubernetes configuration options
@@ -224,5 +202,19 @@ permission:
 
 # see https://backstage.io/docs/ai/mcp-actions for more details
 mcpActions:
-  name: 'My Company Backstage' # defaults to "backstage"
+  name: 'Vandelay Developer Portal' # defaults to "backstage"
   description: 'Tools for managing your software catalog, creating new services from templates, and exploring your developer portal' # optional
+
+# Re-index often so components created from templates during a demo show up in search quickly.
+search:
+  collators:
+    catalog:
+      schedule:
+        frequency: { minutes: 2 }
+        timeout: { minutes: 5 }
+        initialDelay: { seconds: 15 }
+    techdocs:
+      schedule:
+        frequency: { minutes: 2 }
+        timeout: { minutes: 5 }
+        initialDelay: { seconds: 30 }

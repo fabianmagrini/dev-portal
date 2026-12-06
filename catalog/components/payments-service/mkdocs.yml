@@ -1,0 +1,8 @@
+site_name: Payments Service
+site_description: Authorises and captures card payments via the payment gateway. In PCI scope.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

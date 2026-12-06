@@ -1,0 +1,9 @@
+site_name: Platform Handbook
+site_description: The Vandelay golden paths
+nav:
+  - Welcome: index.md
+  - Golden paths: golden-paths.md
+  - Catalog conventions: catalog-conventions.md
+  - Production readiness: production-readiness.md
+plugins:
+  - techdocs-core

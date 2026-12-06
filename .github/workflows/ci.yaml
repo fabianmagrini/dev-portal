@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Enable corepack (Yarn)
+        run: corepack enable
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies and MkDocs
+        run: yarn demo:setup
+
+      - name: Type check
+        run: yarn tsc
+
+      - name: Lint
+        run: yarn lint:all
+
+      - name: Format check
+        run: yarn prettier:check
+
+      - name: Config check (dev and production, against the schema)
+        run: yarn lint:config
+
+      - name: Unit, content and frontend tests
+        run: yarn test --ci
+
+      - name: Start the portal
+        run: |
+          nohup yarn demo > portal.log 2>&1 &
+          npx --yes wait-on --timeout 300000 \
+            http://localhost:7007/.backstage/health/v1/readiness http://localhost:3000
+
+      - name: Smoke test
+        run: yarn demo:smoke
+
+      - name: Browser tests
+        run: |
+          yarn playwright install --with-deps chromium
+          yarn test:e2e
+
+      - name: Upload logs and reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: |
+            portal.log
+            e2e-test-report/

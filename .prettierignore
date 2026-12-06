@@ -2,3 +2,12 @@ dist
 dist-types
 coverage
 .vscode
+
+# MkDocs Markdown needs 4-space indentation that prettier rewrites;
+# templates contain ${{ }} Nunjucks syntax.
+docs/pages
+catalog
+templates
+generated
+.venv
+e2e-test-report

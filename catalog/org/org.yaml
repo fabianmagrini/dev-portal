@@ -1,0 +1,136 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: vandelay
+  title: Vandelay Industries
+  description: Engineering organisation at Vandelay Industries (fictional)
+spec:
+  type: organization
+  profile:
+    displayName: Vandelay Industries Engineering
+  children: [platform-team, commerce-tribe]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform-team
+  title: Platform Team
+  description: Builds and runs the internal developer platform, golden paths and shared infrastructure.
+spec:
+  type: team
+  parent: vandelay
+  children: []
+  members: [ava.chen, liam.okafor]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: commerce-tribe
+  title: Commerce Tribe
+  description: Customer-facing commerce capabilities.
+spec:
+  type: tribe
+  parent: vandelay
+  children: [storefront-team, checkout-team, identity-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: storefront-team
+  title: Storefront Team
+  description: Owns the shopping experience - browsing, search and the cart.
+spec:
+  type: team
+  parent: commerce-tribe
+  children: []
+  members: [noah.patel, mia.rossi]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: checkout-team
+  title: Checkout & Payments Team
+  description: Owns checkout, payments and order notifications.
+spec:
+  type: team
+  parent: commerce-tribe
+  children: []
+  members: [sofia.garcia, ethan.kim]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: identity-team
+  title: Identity Team
+  description: Owns customer accounts, authentication and authorisation.
+spec:
+  type: team
+  parent: commerce-tribe
+  children: []
+  members: [zara.ahmed]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: ava.chen
+spec:
+  profile: { displayName: Ava Chen, email: ava.chen@vandelay.example }
+  memberOf: [platform-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: liam.okafor
+spec:
+  profile: { displayName: Liam Okafor, email: liam.okafor@vandelay.example }
+  memberOf: [platform-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: noah.patel
+spec:
+  profile: { displayName: Noah Patel, email: noah.patel@vandelay.example }
+  memberOf: [storefront-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: mia.rossi
+spec:
+  profile: { displayName: Mia Rossi, email: mia.rossi@vandelay.example }
+  memberOf: [storefront-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: sofia.garcia
+spec:
+  profile: { displayName: Sofia Garcia, email: sofia.garcia@vandelay.example }
+  memberOf: [checkout-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: ethan.kim
+spec:
+  profile: { displayName: Ethan Kim, email: ethan.kim@vandelay.example }
+  memberOf: [checkout-team]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: zara.ahmed
+spec:
+  profile: { displayName: Zara Ahmed, email: zara.ahmed@vandelay.example }
+  memberOf: [identity-team]
+---
+# The guest user you sign in as during the demo - a member of the Storefront team,
+# so "Owned by me" filters and the home page show something meaningful.
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: guest
+spec:
+  profile: { displayName: Demo Developer, email: guest@vandelay.example }
+  memberOf: [storefront-team]

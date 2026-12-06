@@ -1,0 +1,8 @@
+site_name: Product Catalog Service
+site_description: Source of truth for products, prices and stock levels.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

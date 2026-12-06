@@ -1,0 +1,108 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-service
+  title: Payments Service
+  description: Authorises and captures card payments via the payment gateway. In PCI scope.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - java
+    - pci
+    - spring-boot
+  links:
+    - url: https://grafana.vandelay.example/d/payments-service
+      title: Dashboard
+      icon: dashboard
+    - url: https://runbooks.vandelay.example/payments-service
+      title: Runbook
+      icon: docs
+spec:
+  type: service
+  lifecycle: production
+  owner: checkout-team
+  system: checkout
+  providesApis:
+    - payments-api
+  dependsOn:
+    - resource:orders-db
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: payments-api
+  title: Payments API
+  description: Authorise, capture and refund payments.
+  tags: [openapi]
+spec:
+  type: openapi
+  lifecycle: production
+  owner: checkout-team
+  system: checkout
+  # Inlined so it renders for local file locations; source of truth is ./openapi.yaml
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: Payments API
+      version: 1.0.0
+      description: Authorise, capture and refund payments.
+    servers:
+      - url: https://api.vandelay.example/payments
+    paths:
+      /payments:
+        get:
+          summary: List payments
+          operationId: listPayments
+          parameters:
+            - name: limit
+              in: query
+              schema: { type: integer, default: 20 }
+          responses:
+            '200':
+              description: A page of payments
+              content:
+                application/json:
+                  schema:
+                    type: array
+                    items: { $ref: '#/components/schemas/Payment' }
+        post:
+          summary: Create a payment
+          operationId: createPayment
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema: { $ref: '#/components/schemas/Payment' }
+          responses:
+            '201':
+              description: Created
+      /payments/{id}:
+        get:
+          summary: Get a payment by id
+          operationId: getPayment
+          parameters:
+            - name: id
+              in: path
+              required: true
+              schema: { type: string }
+          responses:
+            '200':
+              description: The payment
+              content:
+                application/json:
+                  schema: { $ref: '#/components/schemas/Payment' }
+            '404':
+              description: Not found
+    components:
+      schemas:
+        Payment:
+          type: object
+          properties:
+            id:
+              type: string
+            amount:
+              type: number
+            currency:
+              type: string
+            status:
+              type: string

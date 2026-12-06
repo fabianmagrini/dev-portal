@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: golden-path-docs
+  title: Platform Handbook
+  description: How to build, ship and run software at Vandelay - the golden paths, explained.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags: [documentation, golden-path]
+spec:
+  type: documentation
+  lifecycle: production
+  owner: platform-team
+  system: developer-platform

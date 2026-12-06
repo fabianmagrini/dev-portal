@@ -1,0 +1,104 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: identity-service
+  title: Identity Service
+  description: Customer sign-up, sign-in and OAuth2 token issuance.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - go
+    - oauth2
+    - oidc
+  links:
+    - url: https://grafana.vandelay.example/d/identity-service
+      title: Dashboard
+      icon: dashboard
+    - url: https://runbooks.vandelay.example/identity-service
+      title: Runbook
+      icon: docs
+spec:
+  type: service
+  lifecycle: production
+  owner: identity-team
+  system: identity
+  providesApis:
+    - identity-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: identity-api
+  title: Identity API
+  description: Customer accounts and OAuth2 tokens.
+  tags: [openapi]
+spec:
+  type: openapi
+  lifecycle: production
+  owner: identity-team
+  system: identity
+  # Inlined so it renders for local file locations; source of truth is ./openapi.yaml
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: Identity API
+      version: 1.0.0
+      description: Customer accounts and OAuth2 tokens.
+    servers:
+      - url: https://api.vandelay.example/customers
+    paths:
+      /customers:
+        get:
+          summary: List customers
+          operationId: listCustomers
+          parameters:
+            - name: limit
+              in: query
+              schema: { type: integer, default: 20 }
+          responses:
+            '200':
+              description: A page of customers
+              content:
+                application/json:
+                  schema:
+                    type: array
+                    items: { $ref: '#/components/schemas/Customer' }
+        post:
+          summary: Create a customer
+          operationId: createCustomer
+          requestBody:
+            required: true
+            content:
+              application/json:
+                schema: { $ref: '#/components/schemas/Customer' }
+          responses:
+            '201':
+              description: Created
+      /customers/{id}:
+        get:
+          summary: Get a customer by id
+          operationId: getCustomer
+          parameters:
+            - name: id
+              in: path
+              required: true
+              schema: { type: string }
+          responses:
+            '200':
+              description: The customer
+              content:
+                application/json:
+                  schema: { $ref: '#/components/schemas/Customer' }
+            '404':
+              description: Not found
+    components:
+      schemas:
+        Customer:
+          type: object
+          properties:
+            id:
+              type: string
+            email:
+              type: string
+            createdAt:
+              type: string

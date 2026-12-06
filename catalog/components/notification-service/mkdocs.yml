@@ -1,0 +1,8 @@
+site_name: Notification Service
+site_description: Listens for order events and sends confirmation emails and SMS.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

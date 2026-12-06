@@ -1,0 +1,64 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: ${{ values.description }}
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags: [nodejs, typescript, golden-path]
+spec:
+  type: service
+  lifecycle: ${{ values.lifecycle }}
+  owner: ${{ values.owner }}
+  system: ${{ values.system }}
+  providesApis:
+    - ${{ values.name }}-api
+{%- if values.database %}
+  dependsOn:
+    - resource:${{ values.name }}-db
+{%- endif %}
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: ${{ values.name }}-api
+  description: REST API for ${{ values.name }}
+spec:
+  type: openapi
+  lifecycle: ${{ values.lifecycle }}
+  owner: ${{ values.owner }}
+  system: ${{ values.system }}
+  # Inlined so it renders for local file locations; source of truth is ./openapi.yaml
+  definition: |
+    openapi: 3.0.3
+    info:
+      title: ${{ values.name }} API
+      version: 0.1.0
+      description: ${{ values.description }}
+    paths:
+      /healthz:
+        get:
+          summary: Health check
+          responses:
+            '200': { description: Service is healthy }
+      /items:
+        get:
+          summary: List items
+          responses:
+            '200':
+              description: All items
+              content:
+                application/json:
+                  schema: { type: array, items: { type: object } }
+{%- if values.database %}
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: ${{ values.name }}-db
+  title: ${{ values.name }} DB (PostgreSQL)
+spec:
+  type: database
+  owner: ${{ values.owner }}
+  system: ${{ values.system }}
+{%- endif %}

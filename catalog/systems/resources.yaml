@@ -1,0 +1,47 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: catalog-db
+  title: Catalog DB (PostgreSQL)
+  description: Product catalog database.
+  tags: [postgres]
+spec:
+  type: database
+  owner: storefront-team
+  system: storefront
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cart-cache
+  title: Cart Cache (Redis)
+  description: Session-scoped cart storage.
+  tags: [redis]
+spec:
+  type: cache
+  owner: storefront-team
+  system: storefront
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: orders-db
+  title: Orders DB (PostgreSQL)
+  description: Orders and payment records.
+  tags: [postgres, pci]
+spec:
+  type: database
+  owner: checkout-team
+  system: checkout
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: event-bus
+  title: Event Bus (Kafka)
+  description: Shared Kafka cluster for domain events.
+  tags: [kafka]
+spec:
+  type: message-broker
+  owner: platform-team
+  system: developer-platform

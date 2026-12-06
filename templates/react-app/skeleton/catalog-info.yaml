@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: ${{ values.description }}
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags: [react, typescript, golden-path]
+spec:
+  type: website
+  lifecycle: experimental
+  owner: ${{ values.owner }}
+  system: ${{ values.system }}
+{%- if values.consumesApis and values.consumesApis.length %}
+  consumesApis:
+{%- for api in values.consumesApis %}
+    - ${{ api }}
+{%- endfor %}
+{%- endif %}

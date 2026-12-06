@@ -1,0 +1,8 @@
+site_name: Cart Service
+site_description: Stores shopping carts and validates items against the product catalog.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

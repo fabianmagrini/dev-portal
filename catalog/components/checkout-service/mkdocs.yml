@@ -1,0 +1,8 @@
+site_name: Checkout Service
+site_description: Orchestrates checkout - prices the cart, takes payment and emits order events.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

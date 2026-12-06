@@ -1,0 +1,58 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: docs-site
+  title: Documentation Site
+  description: A docs-as-code site for team handbooks, ADRs or guides, rendered in TechDocs.
+  tags: [documentation, techdocs]
+spec:
+  owner: platform-team
+  type: documentation
+  parameters:
+    - title: About your docs
+      required: [name, title, owner]
+      properties:
+        name:
+          title: Name
+          type: string
+          ui:field: EntityNamePicker
+          ui:autofocus: true
+        title:
+          title: Title
+          type: string
+          description: e.g. "Storefront Team Handbook"
+        owner:
+          title: Owner
+          type: string
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+  steps:
+    - id: fetch
+      name: Generate docs site
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          title: ${{ parameters.title }}
+          owner: ${{ parameters.owner }}
+    - id: publish
+      name: Publish repository
+      action: idp:publish:local
+      input:
+        name: ${{ parameters.name }}
+    - id: register
+      name: Register in catalog
+      action: idp:catalog:register-local
+      input:
+        catalogInfoPath: ${{ steps['publish'].output.catalogInfoPath }}
+  output:
+    links:
+      - title: Read the docs
+        icon: docs
+        url: /docs/default/component/${{ parameters.name }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps['register'].output.entityRef }}

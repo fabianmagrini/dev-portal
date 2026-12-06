@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Cart API
+  version: 1.0.0
+  description: Create carts and add or remove line items.
+servers:
+  - url: https://api.vandelay.example/carts
+paths:
+  /carts:
+    get:
+      summary: List carts
+      operationId: listCarts
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        '200':
+          description: A page of carts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Cart' }
+    post:
+      summary: Create a cart
+      operationId: createCart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Cart' }
+      responses:
+        '201':
+          description: Created
+  /carts/{id}:
+    get:
+      summary: Get a cart by id
+      operationId: getCart
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The cart
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Cart' }
+        '404':
+          description: Not found
+components:
+  schemas:
+    Cart:
+      type: object
+      properties:
+        id:
+          type: string
+        customerId:
+          type: string
+        total:
+          type: number

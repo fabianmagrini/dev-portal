@@ -1,0 +1,8 @@
+site_name: Identity Service
+site_description: Customer sign-up, sign-in and OAuth2 token issuance.
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Runbook: runbook.md
+plugins:
+  - techdocs-core

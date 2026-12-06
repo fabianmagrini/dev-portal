@@ -1,0 +1,32 @@
+asyncapi: 2.6.0
+info:
+  title: Order Events
+  version: 1.0.0
+  description: Domain events published by the Checkout Service to the shared event bus.
+servers:
+  production:
+    url: kafka.vandelay.example:9092
+    protocol: kafka
+channels:
+  orders.placed:
+    publish:
+      summary: An order was placed and paid for.
+      message:
+        name: OrderPlaced
+        payload:
+          type: object
+          properties:
+            orderId: { type: string }
+            customerId: { type: string }
+            total: { type: number }
+            placedAt: { type: string, format: date-time }
+  orders.cancelled:
+    publish:
+      summary: An order was cancelled.
+      message:
+        name: OrderCancelled
+        payload:
+          type: object
+          properties:
+            orderId: { type: string }
+            reason: { type: string }

@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Checkout API
+  version: 1.0.0
+  description: Start and complete checkouts.
+servers:
+  - url: https://api.vandelay.example/checkouts
+paths:
+  /checkouts:
+    get:
+      summary: List checkouts
+      operationId: listCheckouts
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        '200':
+          description: A page of checkouts
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Checkout' }
+    post:
+      summary: Create a checkout
+      operationId: createCheckout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Checkout' }
+      responses:
+        '201':
+          description: Created
+  /checkouts/{id}:
+    get:
+      summary: Get a checkout by id
+      operationId: getCheckout
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The checkout
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Checkout' }
+        '404':
+          description: Not found
+components:
+  schemas:
+    Checkout:
+      type: object
+      properties:
+        id:
+          type: string
+        cartId:
+          type: string
+        status:
+          type: string

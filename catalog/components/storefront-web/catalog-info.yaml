@@ -1,0 +1,29 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: storefront-web
+  title: Storefront Web
+  description: The Vandelay web shop - a React single-page app customers use to browse and buy.
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - react
+    - typescript
+    - web
+  links:
+    - url: https://grafana.vandelay.example/d/storefront-web
+      title: Dashboard
+      icon: dashboard
+    - url: https://runbooks.vandelay.example/storefront-web
+      title: Runbook
+      icon: docs
+spec:
+  type: website
+  lifecycle: production
+  owner: storefront-team
+  system: storefront
+  consumesApis:
+    - product-catalog-api
+    - cart-api
+    - checkout-api
+    - identity-api
