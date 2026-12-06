@@ -24,7 +24,7 @@ token, Docker, cloud account or reliable network.
 permission policy, catalog `file` locations, TechDocs `runIn: local` with MkDocs
 from a Python virtualenv, and in-memory Lunr search.
 
-**Consequences.** `yarn demo:setup && yarn demo` is the whole setup, and every
+**Consequences.** `yarn install && yarn demo:setup && yarn demo` is the whole setup, and every
 restart is a clean slate. Nothing is persisted, and none of these choices is
 suitable for production. The [architecture page](architecture.md#demo-only-choices-and-their-production-equivalents)
 lists the production equivalent of each.

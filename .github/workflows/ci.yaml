@@ -24,7 +24,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies and MkDocs
+      # Yarn 4 refuses to run package scripts before the first install.
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Install MkDocs
         run: yarn demo:setup
 
       - name: Type check

@@ -11,6 +11,9 @@ up there as `catalog warn` lines naming the entity and file.
 **`yarn: command not found`**
 : Run `corepack enable`. The repo pins its Yarn version in `package.json`.
 
+**`Couldn't find the node_modules state file` from `yarn demo:setup`**
+: Yarn 4 won't run package scripts before the first install. Run `yarn install`, then `yarn demo:setup`.
+
 **Port 3000 or 7007 already in use**
 : Another Backstage is running. Stop it with `lsof -ti tcp:3000 -ti tcp:7007 | xargs kill`.
 

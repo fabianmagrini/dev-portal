@@ -18,6 +18,7 @@ Prerequisites: **Node.js 24** (via `nvm`), **Python 3**, and **Yarn** via corepa
 ```bash
 nvm use            # Node 24, from .nvmrc
 corepack enable
+yarn install       # Yarn won't run package scripts before the first install
 yarn demo:setup    # one-off: node deps + MkDocs virtualenv for TechDocs
 yarn demo          # frontend http://localhost:3000, backend :7007
 ```
@@ -50,7 +51,7 @@ The docs are also rendered inside the portal: open **Docs → Vandelay Developer
 
 ## Development
 
-Clone, run `yarn demo:setup`, then work on a branch off `main`. Changes to
+Clone, run `yarn install && yarn demo:setup`, then work on a branch off `main`. Changes to
 catalog YAML, templates and docs are tested like code, so run the content tests
 as you go (`CI=true yarn test:content`, a few seconds).
 

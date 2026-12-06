@@ -31,6 +31,7 @@ it demonstrates. The source is `docs/pages/` in the repository.
 ```bash
 nvm use            # Node 24, from .nvmrc
 corepack enable    # provides Yarn
+yarn install       # needed before any yarn script
 yarn demo:setup    # one-off: node deps + MkDocs virtualenv
 yarn demo          # http://localhost:3000, sign in as Guest
 ```

@@ -20,7 +20,8 @@ Content is tested like code. Treat a failing content test as a real bug.
 - Non-interactive shells don't load nvm. Prefix commands with
   `source ~/.nvm/nvm.sh && nvm use >/dev/null && …`, or Node 22 may be picked
   up and Backstage will refuse to run.
-- One-off setup: `yarn demo:setup` (node deps + `.venv` with `mkdocs-techdocs-core`).
+- One-off setup: `yarn install && yarn demo:setup` (node deps + `.venv` with
+  `mkdocs-techdocs-core`). Yarn 4 refuses to run any script before the first install.
 - If the repo folder is moved or renamed, `.venv` breaks (absolute paths).
   Fix: `rm -rf .venv && yarn demo:setup`.
 
